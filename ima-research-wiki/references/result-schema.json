@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["items"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "version", "topic", "tags", "claims", "review"],
+        "properties": {
+          "id": {"type": "string"},
+          "version": {"type": "string"},
+          "topic": {"type": "string"},
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "statement", "quote", "measure", "direction", "anchor", "page"],
+              "properties": {
+                "kind": {"type": "string", "enum": ["research-question", "sample", "measurement", "method", "result", "limitation", "hypothesis"]},
+                "statement": {"type": "string"},
+                "quote": {"type": "string"},
+                "measure": {"type": "string"},
+                "direction": {"type": "string", "enum": ["increase", "decrease", "no-clear-change", ""]},
+                "anchor": {"type": "string"},
+                "page": {"type": "integer"}
+              }
+            }
+          },
+          "review": {"type": "string"}
+        }
+      }
+    }
+  }
+}

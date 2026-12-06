@@ -1,0 +1,4 @@
+interface:
+  display_name: "IMA-Wiki编译器"
+  short_description: "从腾讯 ima 整理论文与笔记，生成带出处的主题导览并持续更新"
+  default_prompt: "使用 $ima-research-wiki 整理指定笔记本的新资料，并预览需要更新的主题导览。"
